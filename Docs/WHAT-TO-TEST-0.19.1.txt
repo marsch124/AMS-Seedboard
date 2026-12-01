@@ -1,0 +1,6 @@
+Seedboard 0.19.1 only renames the Mac app file.
+
+Please check:
+- On the Mac, the app in Applications is called "AMS Seedboard" (with a space). Alfred and Spotlight find it under that name.
+- Your boards and settings are all still there.
+- The iPhone and iPad name is unchanged.

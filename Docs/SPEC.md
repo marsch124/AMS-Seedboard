@@ -1,4 +1,4 @@
-# AMS Seedboard — specification, version 0.19 (build 19; parts 20 to 25 hold 0.14 to 0.19, part 25 is the newest)
+# AMS Seedboard — specification, version 0.19.1 (build 19 for 0.19; 0.19.1 is a name change only; parts 20 to 25 hold 0.14 to 0.19, part 25 is the newest)
 
 **Version 0.11 (build 11, 2026-11-19)** is a hardening and improvement round: 38 picks from `Docs/IDEAS-0.11.md` (1–12, 14–24, 26, 27, 28, 30, 31, 33, 36–41, 43, 47). Everything is in part **17**. Item 13 was not built; item 14 needed no change. The board format is now **7** (new field `Board.due`). Where part 17 and an older part disagree, part 17 is right.
 
@@ -1927,3 +1927,6 @@ Version 0.19 (build 19): 50 numbered ideas of `Docs/IDEAS-0.18.md`, 48 ticked by
 - Core tests after the join: 563+ green (per lane: list 5, mac 2, maps 4, timeline 5, seqtable 6, pencil 9, share 4, canvas 4). Screen tests only compile (`List19UITests`, `Canvas19UITests`, `Paper19UITests`, `Mac19UITests`, `Maps19UITests`, `Timeline19UITests`, `SeqTable19UITests`, `Pencil19UITests`, `Share19UITests`).
 - Nothing of 0.19 was seen on a screen or a device: swipe, pull-down, Pencil hold, gliding bars and rows, bar layout with 11 tiles, the iPad grip, Quick look, Grow ideas, paper colours, popovers and menus.
 - Marks that share a shape (one meaning each): the diamond knob of a bent arrow (on arrows) and the orange timeline milestone diamond never share a board; the branch number badge has the shape of the Who does what step number, both meaning "its number in the order"; the note mark (`note.text`) means "this has a note" on timeline bars and on messages alike.
+
+## 26. New in 0.19.1 (1 Dec 2026)
+- The Mac app's file is named "AMS Seedboard.app" (build setting PRODUCT_NAME, with spaces). The module and executable keep the joined name AMSSeedboard; bundle ids (app and share page), board format 9, data and settings are unchanged. The iPhone name is unchanged. What's new has a 0.19.1 entry.

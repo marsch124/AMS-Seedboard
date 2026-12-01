@@ -999,6 +999,10 @@ enum Guide {
     ]
 
     static let news: [Release] = [
+        Release(version: "0.19.1", date: "2026-12-01", items: [
+            "CHANGED. The name of the app's file on the Mac. Before: “AMSSeedboard”, all joined. Now: “AMS Seedboard”, with spaces, like your other apps, so Finder, Alfred and Spotlight show it that way.",
+            "Nothing else changes: your boards, your data, your settings and the name on the iPhone stay the same.",
+        ]),
         Release(version: "0.19", date: "2026-11-20", items: [
             "IMPORTANT. Boards are now stored in format 9. A board that 0.19 changes opens read-only in 0.18 and older, so you can look at it but not change it. Update every device (iPhone, iPad and Mac) to 0.19 before you go on.",
             "ALREADY THERE. Return = next idea (a sister) and Tab = an idea under it have worked since 0.2 and 0.3, also on an iPad keyboard. The +5 pill on a folded branch has been there since 0.9. Nothing new was built for them.",
