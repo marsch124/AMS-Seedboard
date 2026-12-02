@@ -6,7 +6,7 @@ iPhone picture: RGB, no transparency, square corners. Mac pictures: rounded tile
 Writes App/Resources/Assets.xcassets/AppIcon.appiconset (icon-1024.png + Mac sizes + Contents.json).
 Run:  python3 Tools/make-icon.py        (needs Pillow)
 """
-import json, os
+import json, math, os
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -31,26 +31,47 @@ def ellipse(cx, cy, rx, ry, n=64):
     return [(cx + rx * math.cos(2 * math.pi * i / n), cy + ry * math.sin(2 * math.pi * i / n)) for i in range(n + 1)]
 
 
-# AMS-Icons seedSprout (24 grid): seed, three branches, three end dots
+# AMS-Icons seedSprout (24 grid): seed, three branches, three end dots.
+# Every branch starts exactly ON the seed's outline and ends exactly ON its end circle's outline.
+SEED = (7.4, 12, 2.8, 4)          # cx, cy, rx, ry
+R = 1.7
+DOTS = [(17.7, 6.5), (17.3, 12), (17.7, 17.5)]
+
+
+def on_seed(deg):
+    cx, cy, rx, ry = SEED
+    a = math.radians(deg)
+    return (cx + rx * math.cos(a), cy + ry * math.sin(a))
+
+
+def on_dot(c, deg):
+    a = math.radians(deg)
+    return (c[0] + R * math.cos(a), c[1] + R * math.sin(a))
+
+
+def branch(deg, dot, dot_deg, c1, c2):
+    p0 = on_seed(deg)
+    p1 = on_dot(dot, dot_deg)
+    return bez(p0, (p0[0] + c1[0], p0[1] + c1[1]), (p1[0] + c2[0], p1[1] + c2[1]), p1)
+
+
 LINES = [
-    ellipse(7.4, 12, 2.8, 4),
-    [(10.2, 12), (15.5, 12)],
-    bez((9.9, 10.6), (11.9, 8), (13.1, 6.5), (15.9, 6.5)),
-    bez((9.9, 13.4), (11.9, 16), (13.1, 17.5), (15.9, 17.5)),
-    ellipse(17.7, 6.5, 1.7, 1.7),
-    ellipse(17.3, 12, 1.7, 1.7),
-    ellipse(17.7, 17.5, 1.7, 1.7),
-]
+    ellipse(*SEED),
+    branch(0, DOTS[1], 180, (2.2, 0), (-1.5, 0)),            # middle: straight line
+    branch(-28, DOTS[0], 180, (2.0, -2.6), (-2.8, 0)),       # top
+    branch(28, DOTS[2], 180, (2.0, 2.6), (-2.8, 0)),         # bottom
+] + [ellipse(c[0], c[1], R, R) for c in DOTS]
 
 
 def draw_glyph(d, size, share, stroke):
     k = size * share / 24.0
     o = size / 2 - 12 * k
     w = max(1, round(stroke * k))
-    for pts in LINES:
+    for i, pts in enumerate(LINES):
         xy = [(o + x * k, o + y * k) for x, y in pts]
         d.line(xy, fill=WHITE, width=w, joint="curve")
-        for x, y in xy:   # round ends and joins
+        ends = [xy[0]] if (i == 0 or i >= 4) else []   # closed shapes: one dot hides the seam; branches end flat, exactly on the outlines
+        for x, y in ends:
             d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=WHITE)
 
 
