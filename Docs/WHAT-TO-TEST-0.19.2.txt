@@ -1,0 +1,5 @@
+Seedboard 0.19.2 only changes the app icon.
+
+Please check:
+- The icon is a light blue tile with a thin white seed and three branches, large in the tile.
+- Your boards and settings are all still there.

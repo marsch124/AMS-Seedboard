@@ -1,4 +1,4 @@
-# AMS Seedboard — specification, version 0.19.1 (build 19 for 0.19; 0.19.1 is a name change only; parts 20 to 25 hold 0.14 to 0.19, part 25 is the newest)
+# AMS Seedboard — specification, version 0.19.2 (build 19 for 0.19; 0.19.1 is a name change only; 0.19.2 is a new app icon only; parts 20 to 25 hold 0.14 to 0.19, part 25 is the newest)
 
 **Version 0.11 (build 11, 2026-11-19)** is a hardening and improvement round: 38 picks from `Docs/IDEAS-0.11.md` (1–12, 14–24, 26, 27, 28, 30, 31, 33, 36–41, 43, 47). Everything is in part **17**. Item 13 was not built; item 14 needed no change. The board format is now **7** (new field `Board.due`). Where part 17 and an older part disagree, part 17 is right.
 
@@ -1930,3 +1930,6 @@ Version 0.19 (build 19): 50 numbered ideas of `Docs/IDEAS-0.18.md`, 48 ticked by
 
 ## 26. New in 0.19.1 (1 Dec 2026)
 - The Mac app's file is named "AMS Seedboard.app" (build setting PRODUCT_NAME, with spaces). The module and executable keep the joined name AMSSeedboard; bundle ids (app and share page), board format 9, data and settings are unchanged. The iPhone name is unchanged. What's new has a 0.19.1 entry.
+
+## 27. New in 0.19.2 (2 Dec 2026)
+- New app icon, built by `Tools/make-icon.py`: flat blue tile (#4A8CEE, was teal #1F8A8A), white seed with three branches, stroke 0.65 on the 24 grid (was 1.9), symbol about 70 % of the tile (was 38 %); branches start on the seed outline and end on the circle outlines (no round dots at vertices). Mac icons the same on a rounded tile. Nothing else changes; board format 9. What's new has a 0.19.2 entry.

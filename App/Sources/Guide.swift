@@ -999,6 +999,10 @@ enum Guide {
     ]
 
     static let news: [Release] = [
+        Release(version: "0.19.2", date: "2026-12-02", items: [
+            "CHANGED. The app icon. Before: a teal tile with a thick white seed and branches, small in the middle. Now: a lighter blue tile with the same seed and three branches drawn with thin lines, filling about 70 % of the tile, and the branches meet the seed and the circles cleanly.",
+            "Nothing else changes: your boards, your data and your settings stay the same.",
+        ]),
         Release(version: "0.19.1", date: "2026-12-01", items: [
             "CHANGED. The name of the app's file on the Mac. Before: “AMSSeedboard”, all joined. Now: “AMS Seedboard”, with spaces, like your other apps, so Finder, Alfred and Spotlight show it that way.",
             "Nothing else changes: your boards, your data, your settings and the name on the iPhone stay the same.",
