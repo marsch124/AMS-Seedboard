@@ -73,7 +73,7 @@ struct BoardMenuLines19: View {
             Menu {
                 ForEach(ListColours19.names, id: \.self) { name in
                     Button { model.setColour(board.id, name) } label: {
-                        if board.colour == name { Label(name.capitalized, systemImage: Marks19List.picked) } else { Text(name.capitalized) }
+                        if board.colour == name { Label(Palette.word(name), systemImage: Marks19List.picked) } else { Text(Palette.word(name)) }
                     }
                 }
             } label: {

@@ -212,7 +212,7 @@ struct SequenceSelectionBar: View {
                     .modifier(InUseRing(on: inUse.isEmpty))
             }
             ForEach(Palette.names, id: \.self) { name in
-                dot(paint.line(name), edge: nil, id: "colour.\(name)", label: name.capitalized) { session.setColour(name) }
+                dot(paint.line(name), edge: nil, id: "colour.\(name)", label: Palette.word(name)) { session.setColour(name) }
                     .modifier(InUseRing(on: inUse == name))
             }
         }

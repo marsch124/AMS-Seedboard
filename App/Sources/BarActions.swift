@@ -337,7 +337,7 @@ struct BarActions {
         }
         for name in names {
             // 0.11: a note's colour carries the legend's word when the board names it ("Question", not "Yellow").
-            let word = (isNote ? session.board.legendWord(forColour: name) : nil) ?? name.capitalized
+            let word = (isNote ? session.board.legendWord(forColour: name) : nil) ?? Palette.word(name)
             var one = act("colour.\(name)", word, .control(.circle), on: inUse == name) { session.setColour(name) }
             one.swatch = isNote ? paint.note(name) : paint.line(name)
             all.append(one)

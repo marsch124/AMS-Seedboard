@@ -173,7 +173,7 @@ struct DrawPlate: View {
                 }
                 .buttonStyle(PressStyle(wash: nil))
                 .modifier(InUseRing(on: desk.highlightColour == name))
-                .accessibilityLabel(name.capitalized + " highlighter")
+                .accessibilityLabel(Palette.word(name) + " highlighter")
                 .accessibilityIdentifier("draw.highlight." + name)
             }
         }

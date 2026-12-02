@@ -1,0 +1,6 @@
+Seedboard 0.19.3 removes teal.
+
+Please check:
+- A frame, a timeline phase or a branch that was teal is now brown, by day and by night.
+- The colour menu says Brown, not Teal.
+- Your boards and settings are all still there.

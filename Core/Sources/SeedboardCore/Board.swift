@@ -711,5 +711,9 @@ public enum Palette {
     /// Board dots in the list.
     public static let boards = ["green", "pink", "orange", "blue", "teal", "purple"]
 
+    /// 0.19.3: the colour kept in files as "teal" is drawn brown (Martin hates teal); the stored name is unchanged so
+    /// no board changes. This is the word people read for a stored colour name.
+    public static func word(_ name: String) -> String { name == "teal" ? "Brown" : name.capitalized }
+
     public static func branch(_ index: Int) -> String { branches[((index % branches.count) + branches.count) % branches.count] }
 }

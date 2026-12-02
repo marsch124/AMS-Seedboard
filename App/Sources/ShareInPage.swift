@@ -96,7 +96,7 @@ enum ShareInLook {
     static let plate = dynamic(0xF3F5F7, 0x2B2D31)
 
     private static let dots: [String: (Int, Int)] = [
-        "pink": (0xC0399F, 0xE58AD0), "orange": (0xE07B1A, 0xF2A45C), "teal": (0x1E9C8E, 0x5CCBBE),
+        "pink": (0xC0399F, 0xE58AD0), "orange": (0xE07B1A, 0xF2A45C), "teal": (0x9A6A3E, 0xCFA67C),
         "blue": (0x3572D6, 0x7FAEF5), "purple": (0x8E55D9, 0xB99AF0), "green": (0x2E8B57, 0x5FBF8A),
         "yellow": (0xC99A0A, 0xF0C850), "red": (0xD5485C, 0xF08A98), "grey": (0x7B8794, 0xA9B4C4),
     ]

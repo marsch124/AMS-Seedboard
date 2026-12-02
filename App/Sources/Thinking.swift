@@ -219,7 +219,7 @@ extension BarActions {
         let paper = session.board.colourable(ids).allSatisfy { $0.kind == .note }
         let inUse = session.board.sharedColour(of: ids)
         return RecentColours.ordered(session.board.coloursOffered(for: ids)).map { name in   // 0.19 (10)
-            var one = think(name.isEmpty ? "colour.none" : "colour.\(name)", name.isEmpty ? "No colour" : name.capitalized,
+            var one = think(name.isEmpty ? "colour.none" : "colour.\(name)", name.isEmpty ? "No colour" : Palette.word(name),
                             .control(.circle), on: inUse == name) { session.colourChosen(name) }
             one.swatch = name.isEmpty ? paint.plate : (paper ? paint.note(name) : paint.line(name))
             one.hollow = name.isEmpty

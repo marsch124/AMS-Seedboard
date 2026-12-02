@@ -391,7 +391,7 @@ struct TimelineSelectionBar: View {
                         .overlay(Circle().stroke(paint.ink, lineWidth: item.colour == name ? 2 : 0).padding(-3))
                 }
                 .buttonStyle(PressStyle(wash: nil))
-                .accessibilityLabel(name.capitalized)
+                .accessibilityLabel(Palette.word(name))
                 .accessibilityIdentifier("colour.\(name)")
             }
         }

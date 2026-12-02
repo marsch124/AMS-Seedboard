@@ -581,7 +581,7 @@ enum MacCheck {
         let before = session.board.items.filter { $0.kind == .picture }.count
         let board = NSPasteboard.withUniqueName()
         let image = NSImage(size: NSSize(width: 300, height: 200), flipped: false) { rect in
-            NSColor.systemTeal.setFill()
+            NSColor.systemBlue.setFill()
             rect.fill()
             return true
         }
