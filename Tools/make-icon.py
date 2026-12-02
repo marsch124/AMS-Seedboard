@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the AMS Seedboard app icon: a flat calm blue tile with the white hand-drawn "seed with branches"
-(AMS-Icons AppMark.seedSprout). One 1.9 stroke on the 24-point grid, round ends, symbol ~62 % of the tile.
+(AMS-Icons AppMark.seedSprout). One thin 0.65 stroke on the 24-point grid, round ends, symbol ~70 % of the tile.
 iPhone picture: RGB, no transparency, square corners. Mac pictures: rounded tile with a little room around it.
 
 Writes App/Resources/Assets.xcassets/AppIcon.appiconset (icon-1024.png + Mac sizes + Contents.json).
@@ -10,10 +10,10 @@ import json, os
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TILE_COLOUR = (0x2F, 0x6F, 0xD6)
+TILE_COLOUR = (0x4A, 0x8C, 0xEE)
 WHITE = (255, 255, 255)
-STROKE = 1.9
-SHARE = 0.62
+STROKE = 0.65
+SHARE = 1.13
 
 
 def bez(p0, c1, c2, p1, n=40):
@@ -62,13 +62,13 @@ def phone_icon(ss=4):
 
 
 def mac_icon(px, ss=4):
-    stroke = STROKE if px > 64 else 2.5
+    stroke = STROKE if px > 64 else 1.1
     s = 1024 * ss
     img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     m = 100 * ss
     d.rounded_rectangle([m, m, s - m, s - m], radius=185 * ss, fill=TILE_COLOUR + (255,))
-    draw_glyph(d, s, 0.80 * SHARE * 1.12, stroke)
+    draw_glyph(d, s, 0.85 * SHARE, stroke)
     return img.resize((px, px), Image.LANCZOS)
 
 
