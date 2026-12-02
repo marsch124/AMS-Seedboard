@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the AMS Seedboard app icon: a flat calm green tile with the white hand-drawn "seed with branches"
+"""Builds the AMS Seedboard app icon: a flat calm blue tile with the white hand-drawn "seed with branches"
 (AMS-Icons AppMark.seedSprout). One 1.9 stroke on the 24-point grid, round ends, symbol ~62 % of the tile.
 iPhone picture: RGB, no transparency, square corners. Mac pictures: rounded tile with a little room around it.
 
@@ -10,7 +10,7 @@ import json, os
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TILE_COLOUR = (0x3E, 0x9B, 0x45)
+TILE_COLOUR = (0x2F, 0x6F, 0xD6)
 WHITE = (255, 255, 255)
 STROKE = 1.9
 SHARE = 0.62
