@@ -2,7 +2,7 @@ import SwiftUI
 import SeedboardCore
 import AMSKeys
 
-// 0.20: the shared "All keys" window (the AMS-Keys package) with Seedboard's keys. ? (while the board has the
+// 0.20: the shared "All keys" window (the AMS-Keys package) with Seedboard's keys. ⇧⌘? (0.21, everywhere) and ? (while the board has the
 // keys and no words are typed), View ▸ Show All Keys, and Help ▸ All Keys open it. The keys are fixed, so the
 // window has no Open Settings button. Help opens "How it works".
 
@@ -45,9 +45,37 @@ struct AllKeysWindow: View {
 /// On the whole window: the All keys sheet, and (iPhone, iPad) the guide it can open.
 struct AllKeysHost: ViewModifier {
     @ObservedObject private var desk = KeysDesk.shared
+    #if os(macOS)
+    @State private var monitor: Any?
+    #endif
 
     func body(content: Content) -> some View {
         content
+            #if os(macOS)
+            // 0.21: ⇧⌘? is macOS's own key for "open the Help menu", taken before a menu item with that key is
+            // asked. Caught here, ahead of the menus (as in PARAGON 382). Layout-free: the shifted key must be "?".
+            .onAppear {
+                guard monitor == nil else { return }
+                monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+                    let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+                    let key = event.charactersIgnoringModifiers
+                    let shifted = event.characters(byApplyingModifiers: .shift)
+                    if flags == [.command, .shift], shifted == "?" || key == "?" || key == "/" {
+                        KeysDesk.shared.showKeys = true
+                        return nil
+                    }
+                    return event
+                }
+            }
+            .onDisappear { if let monitor { NSEvent.removeMonitor(monitor) }; monitor = nil }
+            #else
+            // iPad and iPhone with a keyboard: ⇧⌘? (a hidden button, no sign on screen).
+            .background {
+                Button("All keys") { KeysDesk.shared.showKeys = true }
+                    .keyboardShortcut("?", modifiers: .command)
+                    .frame(width: 0, height: 0).opacity(0).accessibilityHidden(true)
+            }
+            #endif
             .sheet(isPresented: $desk.showKeys) { AllKeysWindow() }
             #if !os(macOS)
             .sheet(isPresented: $desk.showGuide) {

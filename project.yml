@@ -13,8 +13,8 @@ settings:
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.0"
     # The version lives here only; the Info.plist reads it from these two.
-    MARKETING_VERSION: "0.20"
-    CURRENT_PROJECT_VERSION: "20"
+    MARKETING_VERSION: "0.21"
+    CURRENT_PROJECT_VERSION: "21"
 packages:
   # The rules: boards, layout, arrows, text in and out, what goes to PARAGON. No screen in it.
   SeedboardCore:
@@ -26,7 +26,7 @@ packages:
   # 0.20: the shared All keys window, pinned to one commit.
   AMSKeys:
     url: https://github.com/marsch124/AMS-Keys
-    revision: ace3c78cc18a34cdb3d21c90a95c66c86cd03972
+    revision: 9bbb982df069d26b6475975205c8dc9305683685
 targets:
   AMSSeedboard:
     type: application

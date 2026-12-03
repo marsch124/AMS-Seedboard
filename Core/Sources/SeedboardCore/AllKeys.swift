@@ -72,8 +72,9 @@ public enum AllKeys {
                 l("read", "eye", "Read mode", "⌥⌘R"),
             ] + (mac ? [l("sidebar", "sidebar.left", "Hide or show the list", "⌃⌘S")] : [])),
             Card(title: "Help", lines: [
-                l("keys", "keyboard", "Show all keys", "?"),
-            ] + (mac ? [l("guide", "questionmark.circle", "How it works", "⌘?")] : [])),
+                l("keys", "keyboard", "Show all keys", "⇧⌘?"),
+                l("keys-quick", "keyboard", "Show all keys, on a board", "?"),
+            ] + (mac ? [l("guide", "questionmark.circle", "How it works", "Help menu")] : [])),
         ]
     }
 }

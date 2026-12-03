@@ -69,7 +69,7 @@ struct GuideScene: Scene {
         .defaultSize(width: 460, height: 640)
         .defaultPosition(.topTrailing)
         .windowResizability(.contentMinSize)
-        // Its line is in the Help menu (with ⌘?), not a second time in the Window menu.
+        // Its line is in the Help menu (with ⇧⌘?), not a second time in the Window menu.
         .commandsRemoved()
     }
 }
@@ -129,10 +129,10 @@ struct MacCommands: Commands {
         ImportFromDevicesCommands()
         CommandGroup(before: .toolbar) { SidebarCommand19() }   // 0.19: View ▸ Hide Sidebar (⌃⌘S)
         CommandGroup(replacing: .help) {
+            // 0.21: no key: ⇧⌘? belongs to All keys in every AMS app (and macOS keeps it for the Help menu).
             Button("How Seedboard Works") { MacDesk.shared.showGuide(.how) }
-                .keyboardShortcut("?", modifiers: .command)
             Button("What's New") { MacDesk.shared.showGuide(.news) }
-            Button("All Keys") { KeysDesk.shared.showKeys = true }
+            Button("All Keys\u{2009}\u{2009}\u{21E7}\u{2318}?") { KeysDesk.shared.showKeys = true }
         }
     }
 }

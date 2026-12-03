@@ -47,7 +47,7 @@ struct SeedboardApp: App {
             MacCommands()
         }
 
-        // 0.5: the guide in a small window of its own (Help menu, ⌘?).
+        // 0.5: the guide in a small window of its own (Help menu).
         GuideScene()
 
         Settings {

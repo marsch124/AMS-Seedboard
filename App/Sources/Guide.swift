@@ -860,12 +860,12 @@ enum Guide {
         Part(title: "Menus and keys on the Mac and with an iPad keyboard", text: [
             "Everything the buttons do is also in the menus. On an iPad with a keyboard, hold ⌘ to see the keys.",
             "File: New Board ⌘N (shows the starters). New Blank Board Shift ⌘N. Rename. Send to PARAGON ⌘ Return. Share…. Make a Timeline of It…. Save as a Starter. Starters. Remove Board (asks first). Print… ⌘P.",
-            "File also has Import from iPhone or iPad (Mac). Help has How Seedboard Works (⌘?) and What's New. See On the Mac.",
+            "File also has Import from iPhone or iPad (Mac). Help has How Seedboard Works and What's New. See On the Mac.",
             "Edit: Undo ⌘Z. Redo Shift ⌘Z. Cut ⌘X. Copy ⌘C. Paste ⌘V. Delete. Select All ⌘A. Duplicate ⌘D.",
             "View: Zoom In ⌘+. Zoom Out ⌘-. Actual Size ⌘0 (100 %). Show the Whole Board ⌘1.",
             "Insert: the seven tools with their letters, below a line Round box and Oval, and below another line Picture (P) and Draw (S).",
             "Board: To Do Shift ⌘T. Line Up. Even Gaps. Same Size. Move the Idea Up ⌘↑. Move the Idea Down ⌘↓. Paste a List as a Mind Map Shift ⌘V (on a timeline: Paste a List as Bars).",
-            "All keys (0.20): press ? while the board has the keys and nothing is chosen, or choose View ▸ Show All Keys (Help ▸ All Keys on the Mac). A window lists every key in small cards by topic, with a search box on top. Type a few letters to find one. Help opens How it works. Done, or Esc, closes it. The keys cannot be changed in Seedboard, so the window has no settings button.",
+            "All keys (0.20, 0.21): press \u{21E7}\u{2318}? anywhere (Shift, Command, ?), or ? while the board has the keys and nothing is chosen, or choose View ▸ Show All Keys (Help ▸ All Keys on the Mac). A window lists every key in small cards by topic, with a search box on top. Type a few letters to find one. Help opens How it works. Done, or Esc, closes it. The keys cannot be changed in Seedboard, so the window has no settings button.",
             "⌘[ goes back to the board you came from through a door.",
             "A grey line cannot act right now: nothing is chosen, or no board is open.",
             "With nothing chosen, one letter makes a thing: M mind map. B or R box. U round box. D diamond. O oval. N sticky note. T text. F frame. A or L arrow tool. P picture. S draw (S for Sketch). The four new shapes have no letter. On a timeline or a Who does what board these letters do other things or nothing: see their own keys.",
@@ -896,7 +896,7 @@ enum Guide {
             "0.19: View has Hide Sidebar ⌃⌘S (Show Sidebar when it is hidden; the Mac remembers it) and Read Mode ⌥⌘R. Board has Stack, Put in a Frame ⇧⌘F (⌥⌘F stays Focus on the Frame), Straighten the Arrow, Number the Branches, Map Look, Group by Colour (timeline) and Grow Ideas from This. File has Share Picture of This Frame. ⌘0 stays Actual Size.",
         ]),
         Part(title: "On the Mac", text: [
-            "Help menu: How Seedboard Works (⌘?) and What's New. Either opens the guide in a small window of its own, so it can stay open beside the board. At its top two plates switch between How it works and What's new. Escape closes it. The pages are the same as in Settings, Help.",
+            "Help menu: How Seedboard Works and What's New. Either opens the guide in a small window of its own, so it can stay open beside the board. At its top two plates switch between How it works and What's new. Escape closes it. The pages are the same as in Settings, Help.",
             "Dock: press Seedboard's icon in the Dock long, or right-click it, for New Board, then your pinned boards (at most 10), then the five boards you changed last. A board's line opens it.",
             "A picture from the iPhone or iPad: File, Import from iPhone or iPad, or the same line in the right-click menu of empty board, right after Picture…. For each iPhone or iPad near the Mac you can choose Take Photo, Scan Documents or Add Sketch. What you take on the iPhone lands on the board: from the right-click menu at the spot you clicked (when it comes within 2 minutes and the same board is still open), otherwise near the middle of the view. Each scanned page becomes a picture of its own, 12 at most. The line is pale when no iPhone or iPad is near, and missing on a timeline, a Who does what board and a board that cannot be changed.",
             "Services: mark words in any app, right-click, Services, New Seedboard Board from Selection. Seedboard comes to the front with a new board: a list becomes a mind map, anything else one sticky note, named after the first line. With no words it says There were no words to make a board from. A new Service shows only after Seedboard was started once; if it is missing, it can be switched on in System Settings, Keyboard, Keyboard Shortcuts, Services.",
@@ -1000,6 +1000,11 @@ enum Guide {
     ]
 
     static let news: [Release] = [
+        Release(version: "0.21", date: "2026-12-03", items: [
+            "CHANGED. The key for the All keys window is now \u{21E7}\u{2318}? (Shift, Command, ?) in every AMS app, and it works anywhere in Seedboard, also while a word is typed. Before: only a bare ? (while the board has the keys and no words are typed) and the menus. The bare ? still works as before and is listed as \u{201C}Show all keys, on a board\u{201D}.",
+            "FIXED. On the Mac the Help menu\u{2019}s How Seedboard Works used to carry \u{2318}?, a key the Mac keeps for its own Help menu, so it did nothing. How Seedboard Works now has no key (use the Help menu); \u{21E7}\u{2318}? opens All keys.",
+            "CHANGED. The window works the same in all apps: the cursor starts in the search box; Tab goes to Help; Enter = Done; Esc closes. Seedboard\u{2019}s keys cannot be changed, so there is no Open Settings button. Your boards are untouched.",
+        ]),
         Release(version: "0.20", date: "2026-12-03", items: [
             "NEW. All keys window. Before: the keys were only in the menus and in a few lines of How it works. Now: press ? (while the board has the keys and no words are typed), choose View ▸ Show All Keys, or on the Mac Help ▸ All Keys. One window shows 8 small cards (Boards, Make on the board, Add to the board, Edit, Look and marks, Arrange, View, Help) with about 45 keys (the letter keys work while nothing is chosen), each key right after its words.",
             "NEW. A search box on top of the window: type a word or a key and only the matching lines stay.",
@@ -1336,7 +1341,7 @@ enum Guide {
             "Handoff: the board you have open offers itself on your other devices, and opens there at the same zoom and spot. When that device does not have the newest version yet, the board waits, unchangeable, with the line Waiting for the newest version from iCloud…, for 20 seconds at most.",
 
             // Mac (pick 29)
-            "Fixed: the Mac's Help menu. Before: it said help was not available. Now: How Seedboard Works (⌘?) and What's New open the guide in a small window of its own, beside the board. Escape closes it.",
+            "Fixed: the Mac's Help menu. Before: it said help was not available. Now: How Seedboard Works and What's New open the guide in a small window of its own, beside the board. Escape closes it.",
             "Mac: a Dock menu. Press the icon in the Dock long for New Board, your pinned boards and the five boards changed last.",
             "Mac: a picture from the iPhone or iPad. File, Import from iPhone or iPad, and the same line in the right-click menu of empty board: Take Photo, Scan Documents or Add Sketch on the iPhone, and it lands on the board, at the spot you clicked.",
             "Mac: Services, New Seedboard Board from Selection. Mark words in any app and make a board of them: a list becomes a mind map, anything else a sticky note.",

@@ -1,0 +1,1 @@
+Seedboard 0.21: press Shift, Command and ? anywhere in the app (Mac or iPad with a keyboard): the All keys window opens with the cursor in its search box. Tab goes to Help; Enter = Done; Esc closes. A bare ? on a board still opens it too. Mac: Help > How Seedboard Works has no key any more (use the menu).
