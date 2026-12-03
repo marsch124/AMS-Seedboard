@@ -132,6 +132,7 @@ struct MacCommands: Commands {
             Button("How Seedboard Works") { MacDesk.shared.showGuide(.how) }
                 .keyboardShortcut("?", modifiers: .command)
             Button("What's New") { MacDesk.shared.showGuide(.news) }
+            Button("All Keys") { KeysDesk.shared.showKeys = true }
         }
     }
 }

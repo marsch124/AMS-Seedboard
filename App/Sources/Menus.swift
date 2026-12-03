@@ -215,6 +215,13 @@ struct SeedMenus: Commands {
             }
             .disabled(session == nil || session?.board.placesItself == true)
             Divider()
+            // 0.20: the shared All keys window. The bare ? is a key only while a letter would be a tool.
+            if lettersAreTools {
+                Button("Show All Keys") { KeysDesk.shared.showKeys = true }
+                    .keyboardShortcut(KeyEquivalent("?"), modifiers: [])
+            } else {
+                Button("Show All Keys") { KeysDesk.shared.showKeys = true }
+            }
         }
 
         // Insert: every tool with its letter (the letters `CanvasView.handleKey` answers).

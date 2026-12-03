@@ -72,6 +72,8 @@ struct SeedboardApp: App {
             .modifier(BringBackHost())
             // The Starters page, and the questions a starter card or menu asks (StartersPage.swift).
             .modifier(StarterHost())
+            // 0.20: the All keys window (AllKeysWindow.swift).
+            .modifier(AllKeysHost())
             .environmentObject(model)
             .tint(Theme.text(.boards))
             // For pictures: `-night` shows the app by night whatever the device is set to.

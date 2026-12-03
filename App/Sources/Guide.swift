@@ -865,6 +865,7 @@ enum Guide {
             "View: Zoom In ⌘+. Zoom Out ⌘-. Actual Size ⌘0 (100 %). Show the Whole Board ⌘1.",
             "Insert: the seven tools with their letters, below a line Round box and Oval, and below another line Picture (P) and Draw (S).",
             "Board: To Do Shift ⌘T. Line Up. Even Gaps. Same Size. Move the Idea Up ⌘↑. Move the Idea Down ⌘↓. Paste a List as a Mind Map Shift ⌘V (on a timeline: Paste a List as Bars).",
+            "All keys (0.20): press ? while the board has the keys and nothing is chosen, or choose View ▸ Show All Keys (Help ▸ All Keys on the Mac). A window lists every key in small cards by topic, with a search box on top. Type a few letters to find one. Help opens How it works. Done, or Esc, closes it. The keys cannot be changed in Seedboard, so the window has no settings button.",
             "⌘[ goes back to the board you came from through a door.",
             "A grey line cannot act right now: nothing is chosen, or no board is open.",
             "With nothing chosen, one letter makes a thing: M mind map. B or R box. U round box. D diamond. O oval. N sticky note. T text. F frame. A or L arrow tool. P picture. S draw (S for Sketch). The four new shapes have no letter. On a timeline or a Who does what board these letters do other things or nothing: see their own keys.",
@@ -999,6 +1000,12 @@ enum Guide {
     ]
 
     static let news: [Release] = [
+        Release(version: "0.20", date: "2026-12-03", items: [
+            "NEW. All keys window. Before: the keys were only in the menus and in a few lines of How it works. Now: press ? (while the board has the keys and no words are typed), choose View ▸ Show All Keys, or on the Mac Help ▸ All Keys. One window shows 8 small cards (Boards, Make on the board, Add to the board, Edit, Look and marks, Arrange, View, Help) with about 45 keys (the letter keys work while nothing is chosen), each key right after its words.",
+            "NEW. A search box on top of the window: type a word or a key and only the matching lines stay.",
+            "NEW. The window has Help (opens How it works) and Done; Esc closes it. Seedboard's keys are fixed, so there is no Open Settings button.",
+            "CHANGED. How it works: Menus and keys has a line about All keys. Nothing else changes: all keys, boards and settings stay as they were.",
+        ]),
         Release(version: "0.19.3", date: "2026-12-02", items: [
             "CHANGED. Teal is gone. Before: frames, timeline phases, some bars, branches and Who does what names could be teal. Now: the same things are brown (a warm mid brown by day, a lighter sand-brown by night). The colour menus say Brown where they said Teal.",
             "Nothing else changes: your boards keep their colours in place (a thing that was teal is now brown), your data and settings stay the same.",

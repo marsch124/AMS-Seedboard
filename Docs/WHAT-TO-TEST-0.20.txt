@@ -1,0 +1,7 @@
+Seedboard 0.20 has a new All keys window.
+
+Please check:
+- Press ? on an open board (nothing chosen): a window with small coloured cards of keys opens.
+- Type a word in its search box: only matching lines stay. Esc closes it.
+- View ▸ Show All Keys and (Mac) Help ▸ All Keys open it too. Help in the window opens How it works.
+- Typing a ? inside a note still types a question mark.

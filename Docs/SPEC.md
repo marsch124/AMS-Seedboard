@@ -1936,3 +1936,8 @@ Version 0.19 (build 19): 50 numbered ideas of `Docs/IDEAS-0.18.md`, 48 ticked by
 
 ## 28. New in 0.19.3 (2 Dec 2026)
 - The colour stored as "teal" is drawn brown (day 0x9A6A3E, night 0xCFA67C; `CanvasDraw` and `ShareInPage` tables) and shown as "Brown" (`Palette.word`). The stored name stays "teal", so board format 9 and every old board are unchanged; code and tests keep the key. Guide texts that describe the current app say brown; What's new history keeps its old words. Debug picture colour on the Mac is blue.
+
+## 29. New in 0.20 (3 Dec 2026)
+- The shared All keys window of the AMS-Keys package (pinned in project.yml, revision ace3c78, `KeysWindow` without Open Settings: the keys are fixed). `AllKeys.swift` (SeedboardCore) holds the 8 cards and about 45 lines; the tool letters come from `MenuRules.tools` and `moreShapes`. `AllKeysWindow.swift` shows them in a sheet (`KeysDesk.showKeys`, `AllKeysHost` on the root view).
+- Opened by View ▸ Show All Keys (the bare `?` is its key only while `lettersAreTools`, so it never takes a character from typed words), and by Help ▸ All Keys (Mac). Help in the window opens How it works (guide window on the Mac, a sheet on iPhone and iPad).
+- Test: `AllKeys20Tests` (every tool letter listed; no key or id twice; cards of 2–7 lines; the row Show all keys ?).
