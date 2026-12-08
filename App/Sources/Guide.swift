@@ -1000,6 +1000,9 @@ enum Guide {
     ]
 
     static let news: [Release] = [
+        Release(version: "0.21.1", date: "2026-12-08", items: [
+            "NEW. How it works starts with a line, \u{201C}Course: learn it with a practice screen\u{201D}, that opens this app\u{2019}s course in the browser \u{2014} a practice screen where you try every part without touching your own boards. Nothing else changes.",
+        ]),
         Release(version: "0.21", date: "2026-12-03", items: [
             "CHANGED. The key for the All keys window is now \u{21E7}\u{2318}? (Shift, Command, ?) in every AMS app, and it works anywhere in Seedboard, also while a word is typed. Before: only a bare ? (while the board has the keys and no words are typed) and the menus. The bare ? still works as before and is listed as \u{201C}Show all keys, on a board\u{201D}.",
             "FIXED. On the Mac the Help menu\u{2019}s How Seedboard Works used to carry \u{2318}?, a key the Mac keeps for its own Help menu, so it did nothing. How Seedboard Works now has no key (use the Help menu); \u{21E7}\u{2318}? opens All keys.",
