@@ -1,0 +1,1 @@
+Seedboard 0.21.3: the All keys window (Shift-Command-? with a keyboard) now fits the screen. On an iPhone the cards stand one under the other; on an upright iPad nothing is cut. Look at it in day and night. The Mac is unchanged.

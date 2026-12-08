@@ -9,7 +9,7 @@ import AMSKeys
 @MainActor
 final class KeysDesk: ObservableObject {
     static let shared = KeysDesk()
-    @Published var showKeys = false
+    @Published var showKeys = LaunchOptions.arguments.contains("-keys")   // -keys: for pictures
     /// iPhone and iPad: "How it works" over the board, after Help was pressed in the window.
     @Published var showGuide = false
 }

@@ -1945,3 +1945,7 @@ Version 0.19 (build 19): 50 numbered ideas of `Docs/IDEAS-0.18.md`, 48 ticked by
 ## 30. New in 0.21 (3 Dec 2026)
 - AMS-Keys pinned to tag 1.1.0 (revision 9bbb982): cursor in the search field, Tab → Help (no Open Settings), Enter = Done, Esc closes.
 - The key of All keys is ⇧⌘? everywhere. Mac: a local `NSEvent` monitor in `AllKeysHost` (AllKeysWindow.swift) catches it ahead of the menus, because macOS keeps ⇧⌘? for "open the Help menu"; it matches the shifted character "?" so it works on any keyboard layout. iPad/iPhone with a keyboard: a hidden ⌘? button (the physical ⇧⌘/). The bare `?` stays (View ▸ Show All Keys, only while `lettersAreTools`) and is its own row "Show all keys, on a board". Help ▸ How Seedboard Works lost its ⌘? (it was the swallowed key); the Help menu line is listed as "Help menu". Test `AllKeys20Tests`.
+
+## 31. New in 0.21.3 (8 Dec 2026)
+- AMS-Keys 1.1.3 (revision 74875a1): the page measures its room. 656 points or more = two columns as on the Mac; 440 up to 656 = two columns only if every line fits whole, else one; under 440 (every iPhone) = one column that scrolls when tall. Before (1.1.0) the page was held 680 points wide, so on an iPhone and an upright iPad it was cut left and right. The Mac window is unchanged (iOS-only code in the package).
+- Launch argument `-keys` opens the window at start (pictures only). The guide line about All keys says two columns or one. No new mark or colour meaning, no new data rule, so no new test. Looked at on iPhone 17 Pro and iPad Pro 11, day and night.
