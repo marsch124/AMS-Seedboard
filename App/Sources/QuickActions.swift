@@ -30,6 +30,17 @@ extension AppModel {
     }
 }
 
+/// 0.21.2: a link can arrive twice (SwiftUI's onOpenURL and the window's delegate): followed once.
+@MainActor
+enum LinkIn {
+    private static var last: (link: String, when: Date)?
+    static func follow(_ url: URL) {
+        if let last, last.link == url.absoluteString, Date().timeIntervalSince(last.when) < 2 { return }
+        last = (url.absoluteString, Date())
+        AppModel.shared.open(url: url)
+    }
+}
+
 #if os(iOS)
 extension QuickAction.Mark {
     /// The hand-drawn mark as a small template picture in the app's pictures (Assets.xcassets): the icon's
@@ -103,6 +114,8 @@ final class SeedAppDelegate: NSObject, UIApplicationDelegate {
                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         // The app was started by a line of the icon's menu.
         if let item = options.shortcutItem { IconMenu.follow(item) }
+        // 0.21.2: a link that started the app (a custom window delegate may keep SwiftUI from hearing of it).
+        for context in options.urlContexts { MainActor.assumeIsolated { LinkIn.follow(context.url) } }
         let set = UISceneConfiguration(name: connectingSceneSession.configuration.name, sessionRole: connectingSceneSession.role)
         set.delegateClass = SeedSceneDelegate.self
         return set
@@ -113,6 +126,12 @@ final class SeedAppDelegate: NSObject, UIApplicationDelegate {
 final class SeedSceneDelegate: NSObject, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         if let item = connectionOptions.shortcutItem { IconMenu.follow(item) }
+        for context in connectionOptions.urlContexts { MainActor.assumeIsolated { LinkIn.follow(context.url) } }
+    }
+
+    /// 0.21.2: a link arrived while the app was already running.
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        for context in URLContexts { MainActor.assumeIsolated { LinkIn.follow(context.url) } }
     }
 
     /// A line of the icon's menu was pressed while the app was already running.

@@ -417,4 +417,12 @@ final class StoredFieldsTests: XCTestCase {
         board.dropSentTasksOfMissingThings()
         XCTAssertTrue(board.sentTasks.isEmpty)
     }
+
+    /// 0.21.2: a plain `seedboard://` only opens the app; a half board link is still damaged.
+    func testPlainOpenLinkIsNotDamaged() {
+        XCTAssertTrue(BoardLink.isPlainOpen(URL(string: "seedboard://")!))
+        XCTAssertTrue(BoardLink.isPlainOpen(URL(string: "seedboard://open")!))
+        XCTAssertFalse(BoardLink.isPlainOpen(URL(string: "seedboard://board")!))
+        XCTAssertFalse(BoardLink.isPlainOpen(URL(string: "seedboard://board/abc")!))
+    }
 }

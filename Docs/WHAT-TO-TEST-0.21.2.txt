@@ -1,0 +1,1 @@
+Seedboard 0.21.2: opening Seedboard from AMS Walk Through no longer says the link is damaged. Links also arrive when Seedboard is already open.

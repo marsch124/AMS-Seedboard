@@ -193,6 +193,14 @@ public enum BoardLink {
         return url.pathComponents.filter { $0 != "/" }
     }
 
+    /// 0.21.2: `seedboard://` and `seedboard://open` only open the app (what AMS Walk Through sends): not a damaged link.
+    public static func isPlainOpen(_ url: URL) -> Bool {
+        guard url.scheme?.lowercased() == "seedboard" else { return false }
+        let host = url.host?.lowercased() ?? ""
+        guard host.isEmpty || host == "open" else { return false }
+        return url.pathComponents.allSatisfy { $0 == "/" }
+    }
+
     /// The board: always the FIRST part after "board", also when a thing follows.
     public static func id(from url: URL) -> UUID? {
         guard let first = parts(url)?.first else { return nil }

@@ -1000,6 +1000,10 @@ enum Guide {
     ]
 
     static let news: [Release] = [
+        Release(version: "0.21.2", date: "2026-12-08", items: [
+            "FIXED. Opening Seedboard from AMS Walk Through no longer says the link is damaged. Before: a plain seedboard:// link (no board named) flashed the red line \u{201C}That board link is not complete.\u{201D}. Now: it just opens Seedboard on its start page, with no line. A link that names half a board (for example seedboard://board) still says it is not complete.",
+            "FIXED. A link now reaches Seedboard also when it is opened while Seedboard is already running, and when it starts Seedboard from closed (iPhone and iPad). Before: such a link could be lost. Now: a board link opens the board and a seedboard://new/\u{2026} link makes the new board. Nothing else changes; your boards are untouched.",
+        ]),
         Release(version: "0.21.1", date: "2026-12-08", items: [
             "NEW. How it works starts with a line, \u{201C}Course: learn it with a practice screen\u{201D}, that opens this app\u{2019}s course in the browser \u{2014} a practice screen where you try every part without touching your own boards. Nothing else changes.",
         ]),
